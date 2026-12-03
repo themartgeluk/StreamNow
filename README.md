@@ -6,8 +6,10 @@ Cinematic discovery UI built with Next.js 15 App Router, TypeScript, Tailwind CS
 
 1. Install Node.js 20.9+.
 2. Run `npm install`.
-3. Copy `.env.example` to `.env.local` and add a TMDB API Read Access Token as `TMDB_API_KEY`.
+3. Copy `.env.example` to `.env.local` and add your OMDb API key as `OMDB_API_KEY`.
 4. Run `npm run dev` and open http://localhost:3000.
+
+Get an API key from [OMDb](https://www.omdbapi.com/apikey.aspx).
 
 ## Scripts
 
@@ -18,11 +20,14 @@ Cinematic discovery UI built with Next.js 15 App Router, TypeScript, Tailwind CS
 
 ## Architecture
 
-- `src/lib/tmdb.ts`: server-side TMDB fetch helpers with 30-minute Next.js revalidation.
+- `src/lib/tmdb.ts`: legacy filename; contains the server-side OMDb client and data mapping.
 - `src/app/api/search`: server proxy for search; API credentials never reach the browser.
-- `src/lib/providers.ts`: typed provider registry for Storm, Kuro, Flux, Forge, Helix, Ember, Kite and Nimbus.
+- `src/lib/providers.ts`: provider adapter placeholders for authorized services only.
 - `src/store/useAppStore.ts`: persisted watchlist and preferred provider selection.
-- `src/app/styleguide`: visual tokens and component reference.
+
+## OMDb limitations
+
+OMDb supports title search, IMDb-ID lookup, basic movie/series metadata, ratings and posters. It does not provide trending/popular lists, genre discovery, or the same detailed TV season/episode catalog as TMDB. The homepage sections therefore use sample title searches, and the anime page uses a small set of explicit title searches rather than claiming genre-based discovery. Poster availability depends on the OMDb response and API plan.
 
 ## Playback provider setup
 
@@ -32,10 +37,10 @@ Provider names are adapter slots, not bundled streams or claims of working avail
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `TMDB_API_KEY` | Yes for catalog data | TMDB API Read Access Token |
+| `OMDB_API_KEY` | Yes for catalog data | OMDb API key |
 | `NEXT_PUBLIC_APP_URL` | No | Canonical URL for metadata |
 
-Metadata and images are supplied by TMDB. This product is not endorsed or certified by TMDB.
+OMDb data and images are supplied by the Open Movie Database. See its [API documentation](https://www.omdbapi.com/).
 
 ## Deploy
 
