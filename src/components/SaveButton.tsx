@@ -1,0 +1,1 @@
+"use client";import type {Media} from "@/lib/types";import {useAppStore} from "@/store/useAppStore";export function SaveButton({item}:{item:Media}){const add=useAppStore(s=>s.add),remove=useAppStore(s=>s.remove),saved=useAppStore(s=>s.has(item.id));return <button onClick={()=>saved?remove(item.id):add(item)} className="button-secondary">{saved?"✓ Saved":"＋ Watchlist"}</button>}
