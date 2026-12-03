@@ -1,0 +1,1 @@
+import {NextResponse} from "next/server"; import {providers} from "@/lib/providers"; export async function GET(){return NextResponse.json({providers:providers.map(({id,name,description,color,enabled,supports,kind})=>({id,name,description,color,enabled,supports,kind,status:"unconfigured"}))})}
