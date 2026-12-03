@@ -1,0 +1,4 @@
+"use client";
+import {create} from "zustand"; import {persist,createJSONStorage} from "zustand/middleware"; import type {Media,MediaType} from "@/lib/types";
+interface AppState { watchlist:Media[]; favorites:string[]; preferred:Record<MediaType,string>; add:(m:Media)=>void; remove:(id:number)=>void; has:(id:number)=>boolean; setPreferred:(type:MediaType,id:string)=>void; }
+export const useAppStore=create<AppState>()(persist((set,get)=>({watchlist:[],favorites:[],preferred:{movie:"storm",tv:"storm"},add:(m)=>set(s=>({watchlist:s.watchlist.some(x=>x.id===m.id)?s.watchlist:[...s.watchlist,m]})),remove:(id)=>set(s=>({watchlist:s.watchlist.filter(x=>x.id!==id)})),has:(id)=>get().watchlist.some(x=>x.id===id),setPreferred:(type,id)=>set(s=>({preferred:{...s.preferred,[type]:id}}))}),{name:"streamnow-v1",storage:createJSONStorage(()=>localStorage)}));
