@@ -1,0 +1,1 @@
+import {NextResponse} from "next/server";import {providers} from "@/lib/providers";export async function GET(){return NextResponse.json({checkedAt:new Date().toISOString(),providers:providers.map(p=>({id:p.id,name:p.name,healthy:false,status:"unconfigured",message:"No authorized provider endpoint has been configured."}))})}
